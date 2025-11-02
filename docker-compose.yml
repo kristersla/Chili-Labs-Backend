@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=dev_super_secret_change_me
+      - ACCESS_TOKEN_TTL=15m
+      - REFRESH_TOKEN_TTL=7d
+      - BASE_URL=http://localhost:3000
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data.sqlite:/app/data.sqlite
